@@ -46,6 +46,31 @@
   <div id="journey">
 <!-- END Artesa Qela. -->
 
+<!-- BEGIN Abdelaziz Dabab. -->
+    <div id="scenery" aria-hidden="true">
+      <div class="parallax shadow-layer" data-speed="0.18">
+        <span class="meadow-shadow" style="top:3%;left:-15%"></span>
+        <span class="meadow-shadow" style="top:16%;left:45%"></span>
+        <span class="meadow-shadow" style="top:31%;left:-25%"></span>
+        <span class="meadow-shadow" style="top:47%;left:40%"></span>
+        <span class="meadow-shadow" style="top:63%;left:-10%"></span>
+        <span class="meadow-shadow" style="top:79%;left:50%"></span>
+      </div>
+      <div class="parallax bush-layer" data-speed="0.07">
+        <svg class="bush" viewBox="0 0 140 100" style="top:6%;left:1%;width:170px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:12%;right:2%;width:120px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:22%;left:3%;width:110px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:29%;right:1%;width:180px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:38%;left:0;width:150px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:46%;right:3%;width:120px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:55%;left:2%;width:190px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:64%;right:0;width:140px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:72%;left:4%;width:120px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:80%;right:4%;width:170px"><use href="#bush-art"/></svg>
+        <svg class="bush" viewBox="0 0 140 100" style="top:88%;left:1%;width:140px"><use href="#bush-art"/></svg>
+      </div>
+    </div>
+<!-- END Abdelaziz Dabab. -->
 
 <!-- BEGIN Artesa Qela. -->
     <svg id="track-svg" aria-hidden="true">
@@ -101,6 +126,29 @@
       <div class="container">
 <!-- END Artesa Qela. -->
 
+<!-- BEGIN Abdelaziz Dabab. -->
+        <section id="departure" class="station" data-side="left" data-name="Departure">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6">
+              <div class="station-card hero-card reveal">
+                <div class="station-sign">Station 00 · Departure</div>
+                <h1 class="hero-title">Boston, one <em>station</em> at a time.</h1>
+                <p class="lead">A live tracker for MBTA buses, subway and commuter rail. Scroll to ride the line: every station along the track is a working part of the tracker.</p>
+                <div class="d-flex flex-wrap gap-2 my-4">
+                  <button type="button" class="btn btn-meadow btn-lg" data-go="routes"><i class="bi bi-ticket-perforated"></i> Board the train</button>
+                  <button type="button" class="btn btn-outline-meadow btn-lg" data-go="alerts"><i class="bi bi-exclamation-diamond"></i> Live alerts</button>
+                </div>
+                <div class="hero-facts row g-2 text-center">
+                  <div class="col-4"><div class="fact"><i class="bi bi-signpost-split"></i><span>Routes</span></div></div>
+                  <div class="col-4"><div class="fact"><i class="bi bi-geo-alt"></i><span>Live map</span></div></div>
+                  <div class="col-4"><div class="fact"><i class="bi bi-star"></i><span>Favorites</span></div></div>
+                </div>
+                <p class="small text-muted mt-3 mb-0"><i class="bi bi-broadcast"></i> Data from the MBTA V3 API · <span id="api-mode">Open access</span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+<!-- END Abdelaziz Dabab. -->
 
 <!-- BEGIN Orsiola Salihu. -->
         <section id="routes" class="station" data-side="right" data-name="Routes">
@@ -262,6 +310,31 @@
         </section>
 <!-- END Artesa Qela. -->
 
+<!-- BEGIN Abdelaziz Dabab. -->
+        <section id="favorites" class="station" data-side="right" data-name="Favorites">
+          <div class="row justify-content-lg-end">
+            <div class="col-lg-7 col-xl-6">
+              <div class="station-card reveal">
+                <div class="station-sign">Station 05 · Favorites</div>
+                <h2 class="station-title">Your saved <em>stops</em>.</h2>
+                <p class="text-muted">Tap the <i class="bi bi-star-fill text-warning"></i> on any route or stop. Favorites are kept in this browser.</p>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <h3 class="h6 fw-bold"><i class="bi bi-signpost-split"></i> Routes</h3>
+                    <div class="list-group fav-list" id="fav-routes"></div>
+                  </div>
+                  <div class="col-md-6">
+                    <h3 class="h6 fw-bold"><i class="bi bi-geo-alt"></i> Stops</h3>
+                    <div class="list-group fav-list" id="fav-stops"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+<!-- END Abdelaziz Dabab. -->
 
 <!-- BEGIN Orsiola Salihu. -->
     <footer id="arrival" class="station arrival" data-side="center" data-name="Arrival">
