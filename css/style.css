@@ -308,5 +308,177 @@
 }
 /* END Orsiola Salihu. */
 
+/* BEGIN Donat Bojaj. */
+.empty-note {
+  padding: 1.2rem;
+  border-radius: 18px;
+  background: rgba(168, 208, 75, 0.18);
+  color: var(--shadow-green);
+  font-weight: 700;
+}
+
+.btn-fav {
+  border: none;
+  color: #b8a24a;
+  font-size: 1.25rem;
+}
+
+.btn-fav.active {
+  color: #e0a800;
+}
+
+.station-sign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--night);
+  color: var(--cream);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.station-sign::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 3px rgba(242, 209, 107, 0.3);
+}
+
+.hero-title, .station-title {
+  color: var(--night);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  margin-bottom: 1rem;
+}
+
+.station-title {
+  font-size: clamp(2rem, 4vw, 3.1rem);
+}
+
+.hero-title em, .station-title em {
+  color: var(--meadow-dark);
+  font-style: italic;
+}
+
+.btn-meadow {
+  background: var(--shadow-green);
+  color: var(--cream);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn-meadow:hover, .btn-meadow:focus {
+  background: var(--night);
+  color: var(--sun);
+}
+
+.btn-outline-meadow {
+  border: 2px solid var(--shadow-green);
+  color: var(--shadow-green);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.btn-outline-meadow:hover {
+  background: var(--shadow-green);
+  color: var(--cream);
+}
+
+.fact {
+  background: rgba(168, 208, 75, 0.22);
+  border-radius: 16px;
+  padding: 0.7rem 0.4rem;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.fact i {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--meadow-dark);
+}
+.direction-toggle .btn {
+  border: 1px solid rgba(47, 79, 31, 0.25);
+  color: var(--shadow-green);
+  line-height: 1.2;
+}
+
+.direction-toggle .btn.active {
+  background: var(--shadow-green);
+  color: var(--cream);
+}
+
+.stop-list .accordion-item {
+  border: none;
+  border-radius: 16px;
+  margin-bottom: 0.5rem;
+  background: #fffdf6;
+  box-shadow: 0 6px 14px -10px rgba(15, 42, 42, 0.5);
+  overflow: hidden;
+}
+
+.stop-list .accordion-header {
+  display: flex;
+  align-items: center;
+}
+
+.stop-list .accordion-button {
+  flex: 1;
+  gap: 0.6rem;
+  background: transparent;
+  font-weight: 700;
+  padding: 0.75rem 0.9rem;
+}
+
+.stop-list .accordion-button:not(.collapsed) {
+  background: rgba(168, 208, 75, 0.2);
+  color: inherit;
+  box-shadow: none;
+}
+
+.stop-list .accordion-button:focus {
+  box-shadow: none;
+}
+
+.stop-order {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--route-color);
+  color: var(--route-text);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.badge-next {
+  background: var(--night);
+  color: var(--cream);
+}
+
+.arrival-table td, .arrival-table th {
+  background: transparent;
+  font-size: 0.85rem;
+}
+
+.stop-facts {
+  font-size: 0.85rem;
+  color: #55624a;
+}
+/* END Donat Bojaj. */
 
 

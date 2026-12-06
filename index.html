@@ -133,6 +133,37 @@
         </section>
 <!-- END Orsiola Salihu. -->
 
+<!-- BEGIN Donat Bojaj. -->
+        <section id="stops" class="station" data-side="left" data-name="Stops">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6">
+              <div class="station-card reveal">
+                <div class="station-sign">Station 02 · Stops</div>
+                <h2 class="station-title">Stops &amp; <em>arrivals</em>.</h2>
+                <p class="text-muted">Open a stop to see its next arrivals, delays and details. Times are shown in Boston time.</p>
+                <div id="stops-empty" class="empty-note"><i class="bi bi-arrow-up-circle"></i> Pick a route at Station 01 to see its stops.</div>
+                <div id="stops-tools" class="d-none">
+                  <div class="btn-group w-100 mb-3 direction-toggle" id="direction-filter" role="group">
+                    <button type="button" class="btn active" data-direction="0">Outbound</button>
+                    <button type="button" class="btn" data-direction="1">Inbound</button>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <label for="stop-sort" class="small fw-bold">Sort by</label>
+                    <select id="stop-sort" class="form-select form-select-sm w-auto">
+                      <option value="order">Stop order</option>
+                      <option value="arrival">Next arrival</option>
+                      <option value="delay">Biggest delay</option>
+                    </select>
+                    <button type="button" class="btn btn-sm btn-outline-meadow ms-auto" id="refresh-predictions"><i class="bi bi-arrow-clockwise"></i> Refresh</button>
+                  </div>
+                  <p class="small text-muted mb-3" id="prediction-status"></p>
+                </div>
+                <div class="accordion stop-list" id="stop-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+<!-- END Donat Bojaj. -->
 
 
 <!-- BEGIN Artesa Qela. -->
