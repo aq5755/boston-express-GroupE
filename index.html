@@ -16,6 +16,31 @@
 <body>
 <!-- END Artesa Qela. -->
 
+<!-- BEGIN Orsiola Salihu. -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top journey-nav">
+    <div class="container-fluid px-lg-4">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#departure" data-go="departure">
+        <span class="brand-icon"><i class="bi bi-train-front-fill"></i></span>
+        <span>Boston Express</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="main-nav">
+        <ul class="navbar-nav ms-auto gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#routes" data-go="routes"><span class="nav-num">01</span> Routes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stops" data-go="stops"><span class="nav-num">02</span> Stops</a></li>
+          <li class="nav-item"><a class="nav-link" href="#map-station" data-go="map-station"><span class="nav-num">03</span> Live map</a></li>
+          <li class="nav-item"><a class="nav-link" href="#alerts" data-go="alerts"><span class="nav-num">04</span> Alerts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#favorites" data-go="favorites"><span class="nav-num">05</span> Favorites <span class="badge rounded-pill fav-badge" id="fav-count">0</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#arrival" data-go="arrival"><span class="nav-num">06</span> Arrival</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div id="message-area" class="message-area" aria-live="polite"></div>
+<!-- END Orsiola Salihu. -->
 
 <!-- BEGIN Artesa Qela. -->
   <div id="journey">
@@ -77,6 +102,36 @@
 <!-- END Artesa Qela. -->
 
 
+<!-- BEGIN Orsiola Salihu. -->
+        <section id="routes" class="station" data-side="right" data-name="Routes">
+          <div class="row justify-content-lg-end">
+            <div class="col-lg-7 col-xl-6">
+              <div class="station-card reveal">
+                <div class="station-sign">Station 01 · Routes</div>
+                <h2 class="station-title">Choose your <em>line</em>.</h2>
+                <p class="text-muted">Filter by type, search by number or name, then pick a route to load its stops, vehicles and alerts.</p>
+                <div class="chip-group d-flex flex-wrap gap-2 mb-3" id="route-type-filter">
+                  <button type="button" class="btn btn-sm active" data-type="all">All</button>
+                  <button type="button" class="btn btn-sm" data-type="0,1"><i class="bi bi-train-lightrail-front"></i> Subway</button>
+                  <button type="button" class="btn btn-sm" data-type="2"><i class="bi bi-train-front"></i> Commuter rail</button>
+                  <button type="button" class="btn btn-sm" data-type="3"><i class="bi bi-bus-front"></i> Bus</button>
+                </div>
+                <form id="route-search-form" class="mb-2" novalidate>
+                  <div class="input-group has-validation">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" id="route-search" placeholder="Try 39, Red or Worcester" autocomplete="off">
+                    <button class="btn btn-meadow" type="submit">Go</button>
+                    <div class="invalid-feedback" id="route-search-feedback"></div>
+                  </div>
+                </form>
+                <p class="small text-muted mb-2" id="route-count">Loading routes…</p>
+                <div class="list-group route-list" id="route-list"></div>
+                <div class="route-details mt-3 d-none" id="route-details"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+<!-- END Orsiola Salihu. -->
 
 
 
@@ -104,6 +159,26 @@
 <!-- END Artesa Qela. -->
 
 
+<!-- BEGIN Orsiola Salihu. -->
+    <footer id="arrival" class="station arrival" data-side="center" data-name="Arrival">
+      <div class="container">
+        <div class="text-center mb-5">
+          <div class="station-sign sign-light">Station 06 · Arrival</div>
+          <h2 class="arrival-title">End of the line. Thanks for riding.</h2>
+          <p class="arrival-sub">Client Programming · ISTE 340 · Group E · Instructor: Assoc. Prof. Dr. Ermir Rogova</p>
+        </div>
+        <div class="row g-3 justify-content-center">
+          <div class="col-6 col-md-4 col-lg"><div class="crew-card"><i class="bi bi-train-front"></i><strong>Artesa Qela</strong><small>Train journey &amp; alerts</small></div></div>
+          <div class="col-6 col-md-4 col-lg"><div class="crew-card"><i class="bi bi-signpost-split"></i><strong>Orsiola Salihu</strong><small>Routes &amp; API</small></div></div>
+          <div class="col-6 col-md-4 col-lg"><div class="crew-card"><i class="bi bi-clock-history"></i><strong>Donat Bojaj</strong><small>Stops &amp; arrivals</small></div></div>
+          <div class="col-6 col-md-4 col-lg"><div class="crew-card"><i class="bi bi-map"></i><strong>Fabian Berisha</strong><small>Live map</small></div></div>
+          <div class="col-12 col-md-4 col-lg"><div class="crew-card"><i class="bi bi-star"></i><strong>Abdelaziz Dabab</strong><small>Favorites &amp; stations</small></div></div>
+        </div>
+        <p class="text-center small mt-5 mb-0 arrival-credit">Transit data © Massachusetts Bay Transportation Authority (MBTA V3 API) · Map tiles © Esri, OpenStreetMap contributors · RIT Kosovo 2026</p>
+      </div>
+    </footer>
+  </div>
+<!-- END Orsiola Salihu. -->
 
 
 <!-- BEGIN Artesa Qela. -->
