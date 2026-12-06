@@ -8,20 +8,20 @@ A scroll-driven train journey through a storybook meadow. Every station along th
 Open `index.html` in a browser, or run a local server in this folder (VS Code "Live Server" works).
 
 ## Host it on GitHub Pages
-1. Create a public GitHub repository and upload every file in this folder (keep the `css` and `js` folders).
-2. Go to Settings → Pages → Source: "Deploy from a branch" → `main` / `root` → Save.
+1. Create a public GitHub repository and upload every file in this folder (keep the `css`, `js` and `.github` folders).
+2. Add the MBTA key as a repository secret named `MBTA_API_KEY`, then go to Settings → Pages → Source → GitHub Actions. Every push to `main` deploys the site automatically.
 3. After about a minute the site is live at `https://<username>.github.io/<repo>/`.
 
-## API key (optional)
-The MBTA V3 API works without a key (20 requests per minute). To raise the limit to 1,000 per minute, register for a free key at https://api-v3.mbta.com and paste it into `js/config.js`:
-`const MBTA_API_KEY = 'your-key';`
-A key used in a browser-only app is always visible in the network requests. Fully hiding it would need a backend proxy, which is outside the scope of this course.
+## API key (kept in GitHub Secrets)
+The MBTA key is not stored in the code. `js/config.js` in the repository contains an empty key, so the app runs in open mode (20 requests per minute) when opened locally.
+The real key is saved as a repository secret named `MBTA_API_KEY` (Settings → Secrets and variables → Actions). When code is pushed to `main`, the workflow in `.github/workflows/deploy.yml` writes the key into `js/config.js` and publishes the site to GitHub Pages, so the key is no longer stored in the code.
+Because this is a browser-only app, the published page still sends the key with each request. The key is therefore also restricted to our GitHub Pages domain in the MBTA portal (Allowed Domains), so it cannot be used from other sites.
 
 ## Who did what
 | Member | Files | Part |
 |---|---|---|
 | Artesa Qela | `js/journey.js`, `js/alerts.js`, page head, track and train, alerts section | SVG track, scroll-driven train, reduced motion, colour-coded service alerts |
-| Orsiola Salihu | `js/config.js`, `js/routes.js`, navbar, footer | `fetch()` helper, error messages, route list, filters, search, route details |
+| Orsiola Salihu | `js/config.js`, `js/routes.js`, `.github/workflows/deploy.yml`, navbar, footer | `fetch()` helper, error messages, route list, filters, search, route details, deploy workflow |
 | Donat Bojaj | `js/stops.js`, stops section, card and button styles | Stop list (collapsible), live predictions, delays, direction filter, sorting |
 | Fabian Berisha | `js/map.js`, train-window section, map section, ticket | Leaflet map, vehicle markers, vehicle table, auto-refresh, journey ticket |
 | Abdelaziz Dabab | `js/favorites.js`, `js/stations.js`, hero, scenery, page colours | Favorites in localStorage, station reveal, click-to-scroll, steam, parallax scenery |
