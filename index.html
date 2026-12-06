@@ -1,0 +1,123 @@
+<!-- BEGIN Artesa Qela. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boston Express · Public Transportation Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+<!-- END Artesa Qela. -->
+
+
+<!-- BEGIN Artesa Qela. -->
+  <div id="journey">
+<!-- END Artesa Qela. -->
+
+
+<!-- BEGIN Artesa Qela. -->
+    <svg id="track-svg" aria-hidden="true">
+      <defs>
+        <g id="bush-art">
+          <ellipse cx="80" cy="80" rx="58" ry="17" fill="#2F4F1F" opacity="0.45"/>
+          <circle cx="45" cy="56" r="28" fill="#5E8F2F"/>
+          <circle cx="80" cy="44" r="34" fill="#5E8F2F"/>
+          <circle cx="106" cy="61" r="24" fill="#5E8F2F"/>
+          <circle cx="40" cy="50" r="20" fill="#7FB33A"/>
+          <circle cx="76" cy="36" r="24" fill="#7FB33A"/>
+          <circle cx="103" cy="53" r="15" fill="#7FB33A"/>
+          <circle cx="70" cy="29" r="9" fill="#A8D04B" opacity="0.85"/>
+          <circle cx="37" cy="44" r="7" fill="#A8D04B" opacity="0.85"/>
+        </g>
+        <g id="loco-art">
+          <rect class="train-shadow" x="-30" y="-6" width="70" height="22" rx="10"/>
+          <path class="train-body" d="M-34 -11 H18 Q36 -11 36 0 Q36 11 18 11 H-34 Z"/>
+          <path class="train-stripe" d="M-30 -4 H20 Q28 -4 28 0 Q28 4 20 4 H-30 Z"/>
+          <path class="train-window" d="M25 -8 Q33 -6 33 0 Q33 6 25 8 Z"/>
+          <circle class="train-dot" cx="-20" cy="0" r="2.2"/>
+          <circle class="train-dot" cx="-8" cy="0" r="2.2"/>
+          <circle class="train-dot" cx="4" cy="0" r="2.2"/>
+        </g>
+        <g id="carriage-art">
+          <rect class="train-shadow" x="-29" y="-6" width="66" height="22" rx="8"/>
+          <rect class="train-body" x="-33" y="-11" width="66" height="22" rx="8"/>
+          <rect class="train-stripe" x="-29" y="-4" width="58" height="8" rx="4"/>
+          <circle class="train-dot" cx="-18" cy="0" r="2.2"/>
+          <circle class="train-dot" cx="-6" cy="0" r="2.2"/>
+          <circle class="train-dot" cx="6" cy="0" r="2.2"/>
+          <circle class="train-dot" cx="18" cy="0" r="2.2"/>
+        </g>
+      </defs>
+      <g id="track">
+        <path class="track-line track-shadow"/>
+        <path class="track-line ballast"/>
+        <path class="track-line sleepers"/>
+        <path class="track-line rails"/>
+        <path class="track-line rail-gap"/>
+        <path class="track-line sleepers-inner"/>
+        <path class="track-line track-guide" id="track-guide"/>
+      </g>
+      <g id="train">
+        <g class="train-unit" id="unit-0"><use href="#loco-art"/></g>
+        <g class="train-unit" id="unit-1"><use href="#carriage-art"/></g>
+        <g class="train-unit" id="unit-2"><use href="#carriage-art"/></g>
+        <g class="train-unit" id="unit-3"><use href="#carriage-art"/></g>
+      </g>
+    </svg>
+
+    <div class="journey-content">
+      <div class="container">
+<!-- END Artesa Qela. -->
+
+
+
+
+
+<!-- BEGIN Artesa Qela. -->
+        <section id="alerts" class="station" data-side="left" data-name="Alerts">
+          <div class="row">
+            <div class="col-lg-7 col-xl-6">
+              <div class="station-card reveal">
+                <div class="station-sign">Station 04 · Alerts</div>
+                <h2 class="station-title">Service <em>alerts</em>.</h2>
+                <p class="text-muted mb-2">Delays and disruptions, colour-coded by severity.</p>
+                <p class="small fw-bold mb-3" id="alert-scope">Alerts across the subway network</p>
+                <div class="chip-group d-flex flex-wrap gap-2 mb-3" id="alert-filter">
+                  <button type="button" class="btn btn-sm active" data-level="all">All <span class="count">0</span></button>
+                  <button type="button" class="btn btn-sm level-severe" data-level="severe">Severe <span class="count">0</span></button>
+                  <button type="button" class="btn btn-sm level-moderate" data-level="moderate">Moderate <span class="count">0</span></button>
+                  <button type="button" class="btn btn-sm level-minor" data-level="minor">Minor <span class="count">0</span></button>
+                  <button type="button" class="btn btn-sm btn-link ms-auto" id="show-network-alerts"><i class="bi bi-globe2"></i> Whole network</button>
+                </div>
+                <div id="alert-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+<!-- END Artesa Qela. -->
+
+
+
+
+<!-- BEGIN Artesa Qela. -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/routes.js"></script>
+  <script src="js/stops.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/journey.js"></script>
+  <script src="js/stations.js"></script>
+</body>
+</html>
+<!-- END Artesa Qela. -->

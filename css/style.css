@@ -1,0 +1,136 @@
+/* BEGIN Artesa Qela. */
+.chip-group .btn.level-severe.active { background: #dc3545; border-color: #dc3545; }
+.chip-group .btn.level-moderate.active { background: #f0ad00; border-color: #f0ad00; color: var(--night); }
+.chip-group .btn.level-minor.active { background: #0aa2c0; border-color: #0aa2c0; }
+
+.chip-group .count {
+  display: inline-block;
+  min-width: 1.4rem;
+  margin-left: 0.2rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: rgba(15, 42, 42, 0.12);
+  font-size: 0.75rem;
+}
+
+.alert-card {
+  margin-bottom: 0.7rem;
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  border-left: 6px solid;
+  background: #fffdf6;
+  box-shadow: 0 6px 14px -10px rgba(15, 42, 42, 0.5);
+}
+
+.alert-list-wrap {
+  max-height: 460px;
+  overflow-y: auto;
+}
+
+#journey {
+  position: relative;
+  overflow: hidden;
+}
+
+#track-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.track-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.track-shadow {
+  stroke: rgba(47, 79, 31, 0.35);
+  stroke-width: 40;
+  transform: translate(5px, 9px);
+}
+
+.ballast {
+  stroke: #C9AD7F;
+  stroke-width: 30;
+}
+
+.sleepers {
+  stroke: #6B4A2B;
+  stroke-width: 22;
+  stroke-linecap: butt;
+  stroke-dasharray: 5 9;
+}
+
+.rails {
+  stroke: #3B3B3B;
+  stroke-width: 14;
+}
+
+.rail-gap {
+  stroke: #C9AD7F;
+  stroke-width: 10;
+}
+
+.sleepers-inner {
+  stroke: #6B4A2B;
+  stroke-width: 10;
+  stroke-linecap: butt;
+  stroke-dasharray: 5 9;
+}
+
+.track-guide {
+  stroke: none;
+}
+
+#train {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.train-shadow {
+  fill: rgba(20, 40, 10, 0.35);
+}
+
+.train-body {
+  fill: var(--cream);
+  stroke: var(--shadow-green);
+  stroke-width: 1.4;
+}
+
+.train-stripe {
+  fill: var(--route-color);
+  transition: fill 0.6s ease;
+}
+
+.train-window {
+  fill: var(--night);
+}
+
+.train-dot {
+  fill: var(--cream);
+  opacity: 0.85;
+}
+
+.journey-content {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.journey-content #departure {
+  padding-top: 150px;
+}
+
+.station {
+  padding: 110px 0;
+}
+
+/* END Artesa Qela. */
+
+
+
+
