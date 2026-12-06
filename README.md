@@ -15,7 +15,7 @@ Open `index.html` in a browser, or run a local server in this folder (VS Code "L
 ## API key (kept in GitHub Secrets)
 The MBTA key is not stored in the code. `js/config.js` in the repository contains an empty key, so the app runs in open mode (20 requests per minute) when opened locally.
 The real key is saved as a repository secret named `MBTA_API_KEY` (Settings → Secrets and variables → Actions). When code is pushed to `main`, the workflow in `.github/workflows/deploy.yml` writes the key into `js/config.js` and publishes the site to GitHub Pages, so the key is no longer stored in the code.
-Because this is a browser-only app, the published page still sends the key with each request. The key is therefore also restricted to our GitHub Pages domain in the MBTA portal (Allowed Domains), so it cannot be used from other sites.
+Because this is a browser-only app, the published page still sends the key with each request, so it can be seen in the browser's network tab. Fully hiding it would need a backend proxy, which is outside the scope of this course.
 
 ## Who did what
 | Member | Files | Part |
